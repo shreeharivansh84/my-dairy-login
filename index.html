@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Dairy Login</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(155deg,#ddf5ee,#fff0dc);color:#263c3a;text-align:center}div{background:#fffefa;padding:28px;border-radius:24px;width:min(340px,86vw)}button,a{display:block;width:100%;box-sizing:border-box;border:0;border-radius:99px;padding:14px;margin-top:14px;font:600 16px system-ui;background:#247d6d;color:#fff;text-decoration:none}</style>
+<div><h2>My Dairy</h2><p id="m">ऐप में लॉगिन करने के लिए नीचे दबाएँ।</p><button id="g" disabled>Google से लॉगिन</button><a id="back" hidden>ऐप पर वापस जाएँ</a></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+const m=document.getElementById('m'),g=document.getElementById('g'),s=new URLSearchParams(location.search).get('s');
+firebase.initializeApp({apiKey:"AIzaSyD8ZO-i8nqi1glPguHBRb9xSliegI6ZA8U",authDomain:"my-dairy-848484.firebaseapp.com",projectId:"my-dairy-848484",appId:"1:7453303384:web:7bfb9608c5f2907b35202d"});
+const auth=firebase.auth();
+if(!s){m.textContent='यह पेज My Dairy ऐप के लॉगिन बटन से खोलें।';g.hidden=true}
+else auth.setPersistence(firebase.auth.Auth.Persistence.NONE).then(()=>g.disabled=false);
+g.onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+auth.signInWithPopup(p).then(r=>{const u=r.user,a=document.getElementById('back');a.href='mydairy://login#'+new URLSearchParams({s,rt:u.refreshToken,uid:u.uid,email:u.email});a.hidden=false;g.hidden=true;m.textContent=u.email+' से लॉगिन हो गया।'}).catch(e=>m.textContent='लॉगिन नहीं हुआ: '+e.code)};
+</script>
